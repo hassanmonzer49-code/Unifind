@@ -1,0 +1,488 @@
+/* ========== بداية ملف style.css ========== */
+
+/* الألوان الأساسية */
+:root {
+    --navy: #183247;
+    --teal: #287c78;
+    --pale: #e7f3f1;
+    --bg: #f7f8f5;
+    --muted: #71808a;
+}
+
+
+/* التنسيق العام */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: #263640;
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+
+/* بداية شريط التنقل */
+header {
+    background: #fff;
+    border-bottom: 1px solid #e4e9e7;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+nav {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.brand b {
+    display: inline-grid;
+    place-items: center;
+    background: var(--teal);
+    color: white;
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    margin-left: 7px;
+}
+
+.links {
+    display: flex;
+    gap: 22px;
+    font-size: 14px;
+}
+
+.links a {
+    color: #52636c;
+    text-decoration: none;
+}
+/* نهاية شريط التنقل */
+
+
+/* بداية الأزرار */
+.btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 16px;
+    background: var(--teal);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn.light {
+    background: white;
+    color: var(--teal);
+    border: 1px solid #b9d5d1;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+/* نهاية الأزرار */
+
+
+/* بداية الواجهة الرئيسية */
+.hero {
+    padding: 55px 0;
+    background: linear-gradient(135deg, #eaf4f0, #faf8f1);
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 35px;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.4;
+    color: var(--navy);
+    margin: 10px 0;
+}
+
+p {
+    color: var(--muted);
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-weight: bold;
+}
+
+.art {
+    background: white;
+    border-radius: 25px;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    font-size: 90px;
+    box-shadow: 0 10px 25px #18324712;
+}
+/* نهاية الواجهة الرئيسية */
+
+
+section {
+    padding: 45px 0;
+}
+
+
+/* بداية الإحصائيات */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: -18px;
+    position: relative;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #e4e9e7;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px #1832470a;
+    text-align: center;
+    padding: 15px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--teal);
+    font-size: 23px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+/* نهاية الإحصائيات */
+
+
+h2 {
+    color: var(--navy);
+    margin: 0 0 5px;
+}
+
+
+/* بداية البحث */
+.search {
+    background: white;
+    border: 1px solid #e4e9e7;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px #1832470a;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dfe7e4;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    min-width: 0;
+}
+/* نهاية البحث */
+
+
+/* بداية بطاقات البلاغات */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e4e9e7;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px #1832470a;
+    overflow: hidden;
+}
+
+.picture {
+    height: 130px;
+    background: linear-gradient(135deg, #e8f2ef, #f8f0e3);
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card h3 {
+    margin: 0;
+    color: var(--navy);
+}
+
+.badge {
+    font-size: 11px;
+    color: #9a6a22;
+    background: #fff2dc;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.badge.found {
+    background: var(--pale);
+    color: var(--teal);
+}
+
+.meta {
+    font-size: 12px;
+    color: #819098;
+    border-top: 1px solid #e4e9e7;
+    padding-top: 9px;
+}
+
+.empty {
+    display: none;
+    background: white;
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    border-radius: 10px;
+}
+/* نهاية بطاقات البلاغات */
+
+
+/* بداية خطوات عمل المنصة */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.step {
+    background: white;
+    border: 1px solid #e4e9e7;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px #1832470a;
+    padding: 20px;
+}
+
+.number {
+    background: var(--teal);
+    color: white;
+    border-radius: 10px;
+    padding: 5px 12px;
+}
+
+.how-section {
+    background: #f0f4f1;
+}
+/* نهاية خطوات عمل المنصة */
+
+
+/* بداية قسم عن المشروع */
+.notice {
+    background: #edf5f1;
+    border: 1px solid #d9e9e4;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+/* نهاية قسم عن المشروع */
+
+
+/* بداية تذييل الصفحة */
+footer {
+    background: var(--navy);
+    color: #dce6e9;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+/* نهاية تذييل الصفحة */
+
+
+/* ===================================== */
+/* بداية تنسيقات نافذة إضافة البلاغ */
+/* ===================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(15, 35, 45, 0.58);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-content {
+    width: min(600px, 100%);
+    margin: 25px auto;
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 15px 45px #0002;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.close-button {
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#reportForm label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+/* نهاية تنسيقات نافذة إضافة البلاغ */
+
+
+/* ===================================== */
+/* بداية تنسيقات الكاميرا والمعرض */
+/* ===================================== */
+
+.camera-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f5f8f6;
+    border: 1px solid #e1ebe7;
+    border-radius: 10px;
+}
+
+.camera-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.preview img {
+    display: none;
+    width: 180px;
+    max-width: 100%;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: 1px solid #dfe7e4;
+}
+
+/* نهاية تنسيقات الكاميرا والمعرض */
+
+
+/* بداية أزرار نموذج البلاغ */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+/* نهاية أزرار نموذج البلاغ */
+
+
+/* ===================================== */
+/* بداية تنسيق الهاتف والأجهزة الصغيرة */
+/* ===================================== */
+
+@media (max-width: 760px) {
+
+    .links {
+        display: none;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .art {
+        min-height: 150px;
+    }
+
+    .search {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 10px 3px;
+    }
+
+    .stat span {
+        font-size: 10px;
+    }
+
+    .notice {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .camera-buttons .btn {
+        width: 100%;
+    }
+
+}
+
+/* ===================================== */
+/* نهاية تنسيق الهاتف والأجهزة الصغيرة */
+/* ===================================== */
+
+
+/* ========== نهاية ملف style.css ========== */
