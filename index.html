@@ -1,0 +1,542 @@
+<!-- ========== بداية ملف index.html ========== -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>UniFind | المفقودات الجامعية</title>
+
+<!-- ربط ملف CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- ===== الخط الموحد لجميع الأجهزة (يحتاج إنترنت) ===== -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
+
+<style>
+[hidden] { display:none !important; }
+body, button, input, select, textarea { font-family: "Noto Naskh Arabic", serif !important; }
+
+/* صفحة تسجيل الدخول */
+#gate { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; background:#f3f7f5; }
+html.in #gate { display:none; }
+html:not(.in) body > *:not(#gate) { display:none !important; }
+#gate form { width:100%; max-width:360px; background:#fff; padding:28px; border-radius:16px; border:1px solid #dde7e4; box-sizing:border-box; }
+#gate h1 { font-size:24px; margin:0 0 16px; text-align:center; color:#19324a; }
+#gate label { display:block; margin:12px 0 4px; }
+#gate input { width:100%; box-sizing:border-box; padding:12px; font-size:16px; border:1px solid #cfdcd9; border-radius:10px; }
+#gate button { width:100%; margin-top:20px; padding:12px; font-size:17px; border:0; border-radius:10px; background:#287a78; color:#fff; cursor:pointer; }
+.card .claim { width:100%; }
+header .btn { padding:6px 10px; font-size:13px; }
+#list .card { margin-bottom:14px; padding:14px; overflow-wrap:anywhere; }
+#list img { width:100%; height:130px; object-fit:contain; }
+#list .btn { width:100%; margin-top:8px; min-height:46px; }
+#list .proof { background:#f0f4f1; border-radius:8px; padding:10px; white-space:pre-wrap; }
+#staffForm input { margin:4px 0 10px; }
+#news p { background:#fff2dc; border-radius:8px; padding:8px; }
+</style>
+
+
+</head>
+
+<body>
+
+<!-- ===== بداية صفحة تسجيل الدخول (تجريبية وليست حماية حقيقية) ===== -->
+<div id="gate">
+<form id="gateForm">
+    <h1>UniFind<br>تسجيل الدخول</h1>
+    <label for="gateUser">البريد الإلكتروني</label>
+    <input id="gateUser" type="email" autocomplete="username" required>
+    <label for="gatePass">كلمة المرور (6 خانات على الأقل)</label>
+    <input id="gatePass" type="password" autocomplete="current-password" required minlength="6">
+    <button type="submit">دخول</button>
+    <button type="button" id="signupButton">إنشاء حساب جديد</button>
+    <p id="gateMsg" role="alert"></p>
+</form>
+</div>
+<!-- ===== نهاية صفحة تسجيل الدخول ===== -->
+
+
+<!-- بداية شريط التنقل -->
+<header>
+<nav class="container">
+
+    <div class="brand">
+        <b>U</b>UniFind
+    </div>
+
+    <div class="links">
+        <a href="#home">الرئيسية</a>
+        <a href="#items">البلاغات</a>
+        <a href="#how">كيف تعمل المنصة؟</a>
+        <a href="#about">عن المشروع</a>
+    </div>
+
+    <span><button class="btn light" type="button" id="staffLink">موظف</button>
+    <button class="btn" id="loginButton">
+        تسجيل الخروج
+    </button></span>
+
+</nav>
+</header>
+<!-- نهاية شريط التنقل -->
+
+
+<main>
+
+<!-- بداية الواجهة الرئيسية -->
+<section class="hero" id="home">
+
+<div class="container hero-inner">
+
+    <div>
+
+        <span class="eyebrow">
+            منصة المفقودات والمعثورات الجامعية
+        </span>
+
+        <h1>
+            فقدت شيئاً في الجامعة؟
+            <br>
+            قد تجده هنا.
+        </h1>
+
+        <p>
+            منصة إلكترونية تساعد الطلاب والموظفين على الإبلاغ
+            عن الأغراض المفقودة والمعثورات والبحث عنها
+            بطريقة منظمة وآمنة.
+        </p>
+
+        <a class="btn" href="#items">
+            تصفح البلاغات
+        </a>
+
+        <button class="btn light" id="openReportButton">
+            إضافة بلاغ
+        </button>
+
+    </div>
+
+    <div class="art">
+        <!-- صورة الواجهة الكبيرة: للتغيير ضع الصورة الجديدة في مجلد images وعدل اسمها في src -->
+                <img src="images/hero.webp" alt="حقيبة وعدسة مكبرة" style="display:block;margin:auto;width:280px;max-width:100%;height:auto">
+    </div>
+
+</div>
+
+</section>
+<!-- نهاية الواجهة الرئيسية -->
+
+
+<!-- بداية الإحصائيات -->
+<div class="container stats">
+
+    <div class="stat">
+        <strong id="stat-total">0</strong>
+        <span>بلاغاً مسجلاً</span>
+    </div>
+
+    <div class="stat">
+        <strong id="stat-found">0</strong>
+        <span>غرضاً معثوراً عليه</span>
+    </div>
+
+    <div class="stat">
+        <strong id="stat-returned">0</strong>
+        <span>غرضاً تم استرجاعه</span>
+    </div>
+
+</div>
+<!-- نهاية الإحصائيات -->
+
+
+<!-- بداية قسم أحدث البلاغات -->
+<section id="items">
+
+<div class="container">
+
+    <h2>أحدث البلاغات</h2>
+
+    <p>
+        ابحث في الأغراض المفقودة والمعثورات المسجلة.
+    </p>
+
+    <div class="search">
+
+        <input
+            id="q"
+            type="search"
+            placeholder="ابحث باسم الغرض..."
+        >
+
+        <select id="type">
+
+            <option value="all">جميع البلاغات</option>
+            <option value="lost">أغراض مفقودة</option>
+            <option value="found">أغراض معثورة</option>
+
+        </select>
+
+        <select id="cat">
+
+            <option value="all">جميع التصنيفات</option>
+            <option value="electronics">إلكترونيات</option>
+            <option value="personal">أغراض شخصية</option>
+            <option value="books">كتب وقرطاسية</option>
+
+        </select>
+
+        <button class="btn" id="searchButton">
+            بحث
+        </button>
+
+    </div>
+
+
+    <!-- بطاقات البلاغات -->
+    <div class="grid" id="cards"></div>
+
+    <div class="empty" id="empty">
+        لا توجد نتائج مطابقة لعملية البحث.
+    </div>
+
+</div>
+
+</section>
+<!-- نهاية قسم أحدث البلاغات -->
+
+
+<!-- بداية قسم كيف تعمل المنصة -->
+<section id="how" class="how-section">
+
+<div class="container">
+
+    <h2>كيف تعمل المنصة؟</h2>
+
+    <p>
+        ثلاث خطوات لتنظيم عملية استرجاع الأغراض.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <span class="number">1</span>
+
+            <h3>أضف بلاغاً</h3>
+
+            <p>
+                سجّل بيانات الغرض المفقود أو المعثور عليه
+                وحدد المكان والتاريخ.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <span class="number">2</span>
+
+            <h3>ابحث وتابع</h3>
+
+            <p>
+                استخدم البحث والتصنيفات للوصول إلى البلاغات
+                ومتابعة الطلب.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <span class="number">3</span>
+
+            <h3>تحقق واستلم</h3>
+
+            <p>
+                يتحقق الموظف المختص من الملكية
+                ثم يسجل عملية التسليم.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+<!-- نهاية قسم كيف تعمل المنصة -->
+
+
+<!-- بداية قسم عن المشروع -->
+<section id="about">
+
+<div class="container notice">
+
+    <div>
+
+        <h2>UniFind — نحو جامعة أكثر تنظيماً</h2>
+
+        <p>
+            نظام مركزي لإدارة بلاغات المفقودات والمعثورات
+            بطريقة واضحة وآمنة.
+        </p>
+
+    </div>
+
+    <a class="btn" href="#home">
+        العودة للأعلى
+    </a>
+
+</div>
+
+</section>
+<!-- نهاية قسم عن المشروع -->
+
+</main>
+
+
+<!-- بداية تذييل الصفحة -->
+<footer>
+
+    <strong>UniFind</strong>
+    — منصة المفقودات والمعثورات الجامعية
+
+    <br>
+
+    © 2026 نموذج واجهة أولي لمشروع تخرج
+
+</footer>
+<!-- نهاية تذييل الصفحة -->
+
+
+<!-- ====================================== -->
+<!-- بداية نافذة إضافة بلاغ جديد -->
+<!-- ====================================== -->
+
+<div class="modal" id="reportModal">
+
+<div class="modal-content">
+
+    <div class="modal-header">
+
+        <h2>إضافة بلاغ جديد</h2>
+
+        <button
+            class="close-button"
+            id="closeReportButton"
+            type="button">
+            ×
+        </button>
+
+    </div>
+
+
+    <form id="reportForm">
+
+        <!-- نوع البلاغ -->
+        <label for="reportType">
+            نوع البلاغ
+        </label>
+
+        <select id="reportType" required>
+
+            <option value="">اختر نوع البلاغ</option>
+            <option value="lost">غرض مفقود</option>
+            <option value="found">غرض معثور عليه</option>
+
+        </select>
+
+
+        <!-- اسم الغرض -->
+        <label for="itemName">
+            اسم الغرض
+        </label>
+
+        <input
+            type="text"
+            id="itemName"
+            placeholder="مثال: حقيبة أو هاتف"
+            required
+        >
+
+
+        <!-- التصنيف -->
+        <label for="itemCategory">
+            التصنيف
+        </label>
+
+        <select id="itemCategory" required>
+
+            <option value="">اختر التصنيف</option>
+            <option value="electronics">إلكترونيات</option>
+            <option value="personal">أغراض شخصية</option>
+            <option value="books">كتب وقرطاسية</option>
+            <option value="other">أخرى</option>
+
+        </select>
+
+
+        <!-- المكان -->
+        <label for="itemLocation">
+            المكان
+        </label>
+
+        <input
+            type="text"
+            id="itemLocation"
+            placeholder="أين فُقد الغرض أو عُثر عليه؟"
+            required
+        >
+
+
+        <!-- وصف الغرض -->
+        <label for="itemDescription">
+            وصف الغرض
+        </label>
+
+        <textarea
+            id="itemDescription"
+            rows="3"
+            placeholder="اكتب وصفاً مختصراً للغرض"></textarea>
+
+
+        <!-- ================================= -->
+        <!-- بداية قسم التصوير واختيار الصور -->
+        <!-- ================================= -->
+
+        <div class="camera-section">
+
+            <label>صورة الغرض (اختياري)</label>
+
+            <div class="camera-buttons">
+
+                <!-- زر التصوير -->
+                <button
+                    class="btn"
+                    type="button"
+                    id="takePhotoButton">
+
+                    📷 تصوير بالكاميرا
+
+                </button>
+
+
+                <!-- زر المعرض -->
+                <button
+                    class="btn light"
+                    type="button"
+                    id="choosePhotoButton">
+
+                    🖼️ اختيار من المعرض
+
+                </button>
+
+            </div>
+
+
+            <!-- حقل الكاميرا -->
+            <input
+                type="file"
+                id="cameraInput"
+                accept="image/*"
+                capture="environment"
+                hidden
+            >
+
+
+            <!-- حقل المعرض -->
+            <input
+                type="file"
+                id="galleryInput"
+                accept="image/*"
+                hidden
+            >
+
+
+            <!-- معاينة الصورة -->
+            <div class="preview">
+
+                <img
+                    id="imagePreview"
+                    alt="معاينة صورة الغرض"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- =============================== -->
+        <!-- نهاية قسم التصوير واختيار الصور -->
+        <!-- =============================== -->
+
+
+        <!-- أزرار النموذج -->
+        <div class="form-actions">
+
+            <button class="btn" type="submit">
+                إرسال البلاغ
+            </button>
+
+            <button
+                class="btn light"
+                type="button"
+                id="cancelReportButton">
+
+                إلغاء
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+<!-- ==================================== -->
+<!-- نهاية نافذة إضافة بلاغ جديد -->
+<!-- ==================================== -->
+
+
+<!-- لوحة الموظف: تظهر للموظف فقط -->
+<div class="modal" id="staffModal">
+<div class="modal-content">
+    <div class="modal-header">
+        <h2>لوحة الموظف</h2>
+        <button class="close-button" type="button" id="staffClose" aria-label="إغلاق">×</button>
+    </div>
+    <form id="staffForm">
+        <label for="staffEmail">بريد الموظف</label>
+        <input id="staffEmail" type="email" autocomplete="username" required>
+        <label for="staffPass">كلمة السر</label>
+        <input id="staffPass" type="password" autocomplete="current-password" required>
+        <label for="staffCode">رمز الموظفين</label>
+        <input id="staffCode" type="password" autocomplete="off" required>
+        <button class="btn" type="submit">دخول الموظف</button>
+    </form>
+    <p id="msg" role="status"></p>
+    <div id="staffArea" hidden>
+        <button class="btn" type="button" id="bell">🔔 لا بلاغات جديدة</button>
+        <button class="btn light" type="button" id="staffOut">خروج الموظف</button>
+        <div id="news"></div>
+        <h3>طلبات الاستلام</h3>
+        <div id="list"></div>
+    </div>
+</div>
+</div>
+
+<!-- ربط ملف JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="staff.js"></script>
+
+</body>
+</html>
+
+<!-- ========== نهاية ملف index.html ========== -->
